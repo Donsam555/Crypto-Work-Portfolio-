@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovoke Samuel — Web3 Community & Trust Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #161620;
+    --border: #2a2a38;
+    --accent: #7effc3;
+    --accent2: #5b8aff;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --mono: 'DM Mono', monospace;
+    --head: 'Syne', sans-serif;
+    --serif: 'Instrument Serif', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(126,255,195,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126,255,195,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* MAIN WRAPPER */
+  main { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126,255,195,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,138,255,0.06) 0%, transparent 70%);
+    bottom: 0px; left: 200px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    padding: 6px 14px;
+    border: 1px solid rgba(126,255,195,0.2);
+    border-radius: 2px;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: var(--head);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    margin-bottom: 8px;
+  }
+
+  .hero-name span { color: var(--accent); }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 32px);
+    color: var(--muted);
+    margin-bottom: 40px;
+    letter-spacing: 0;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    color: #9999aa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #5effb0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(126,255,195,0.2);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--head);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: var(--head);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 64px;
+  }
+
+  /* EXPERIENCE */
+  .exp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .exp-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+
+  .exp-item:hover::before { transform: scaleY(1); }
+  .exp-item:hover { border-color: rgba(126,255,195,0.2); background: #1a1a26; }
+
+  .exp-role {
+    font-family: var(--head);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    color: var(--accent2);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .exp-period {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-bullets li {
+    color: #9999aa;
+    font-size: 13px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+
+  /* SKILLS */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    transition: all 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(126,255,195,0.2);
+    background: #1a1a26;
+  }
+
+  .skill-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .skill-desc {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* PROJECTS / HIGHLIGHTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(126,255,195,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .project-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+    margin-bottom: 20px;
+  }
+
+  .badge-green { color: var(--accent); border-color: rgba(126,255,195,0.3); }
+  .badge-blue  { color: var(--accent2); border-color: rgba(91,138,255,0.3); }
+  .badge-red   { color: var(--accent3); border-color: rgba(255,107,107,0.3); }
+
+  .project-title {
+    font-family: var(--head);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  .project-desc {
+    color: #9999aa;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .project-num {
+    position: absolute;
+    bottom: 24px;
+    right: 28px;
+    font-family: var(--head);
+    font-size: 64px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 48px;
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-title {
+    font-family: var(--head);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 0.9;
+    margin-bottom: 24px;
+  }
+
+  .contact-title span { color: var(--accent); }
+
+  .contact-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .social-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  footer span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .stats-bar { padding: 24px; gap: 40px; flex-wrap: wrap; }
+    .exp-item { grid-template-columns: 1fr; }
+    .contact-section { padding: 60px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OS_</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-label">Available for Web3 Roles</div>
+      <h1 class="hero-name">Ovoke<br><span>Samuel</span></h1>
+      <p class="hero-title">Web3 Community & Trust Specialist</p>
+      <p class="hero-desc">
+        6+ years building and protecting crypto communities. I've moderated high-stakes token launches, grown African user bases from zero, educated thousands on wallet security, and kept bad actors out — across DeFi, CEX, and memecoin ecosystems.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">↓ View Experience</a>
+        <a href="mailto:ovokesamuel@gmail.com" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar fade-in">
+    <div class="stat">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">Years Active</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10+</span>
+      <span class="stat-label">Projects Served</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Ambassador Roles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Scams Blocked</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-tag">Work History</div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-grid">
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Ambassador & UGC Creator</div>
+          <div class="exp-company">InventMoney</div>
+          <ul class="exp-bullets">
+            <li>Represent the InventMoney brand as an official ambassador across social channels.</li>
+            <li>Create original user-generated content to drive product awareness and community growth.</li>
+            <li>Educate audiences on InventMoney's features and use cases in the Web3 financial ecosystem.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Current</div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Community Moderator</div>
+          <div class="exp-company">Vly.money (@vlyai)</div>
+          <ul class="exp-bullets">
+            <li>Moderated AI-fintech community discussions and enforced platform guidelines at scale.</li>
+            <li>Handled user onboarding, product navigation queries, and issue resolution end-to-end.</li>
+            <li>Identified and neutralised scams, impersonation accounts, and live security threats.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Nov 2024 – Feb 2025</div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Moderator & Regional Ambassador</div>
+          <div class="exp-company">Krystal Wallet</div>
+          <ul class="exp-bullets">
+            <li>Built and managed Krystal's African community from early-stage launch through maturation.</li>
+            <li>Delivered wallet support, onboarding flows, and crypto education directly to users.</li>
+            <li>Maintained trust and cohesion through consistent moderation and conflict resolution.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Apr 2021 – Sep 2023</div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Ambassador</div>
+          <div class="exp-company">ZenGo Wallet</div>
+          <ul class="exp-bullets">
+            <li>Educated users on MPC wallet security, asset storage, and safe transaction practices.</li>
+            <li>Provided onboarding, wallet setup guidance, and hands-on troubleshooting support.</li>
+            <li>Promoted security best practices, reinforcing trust in a non-custodial wallet ecosystem.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Dec 2020 – Mar 2023</div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Community Moderator</div>
+          <div class="exp-company">Multiple Memecoin Projects — Beercoin, anaLOS, DOG, DogwifBalls, Mage, BenDoge, LoLana & others</div>
+          <ul class="exp-bullets">
+            <li>Managed high-volume, fast-moving crypto communities during token launch phases.</li>
+            <li>Ran real-time threat response: scams, spam campaigns, bot networks, and impersonators.</li>
+            <li>Kept user confidence high through rapid response and transparent communication.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Ongoing</div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-role">Ambassador</div>
+          <div class="exp-company">PlayTradeWin HQ (fmr. Galileo Exchange)</div>
+          <ul class="exp-bullets">
+            <li>Drove early-stage user growth through hands-on onboarding and product education.</li>
+            <li>Worked directly with leadership to refine community structure and improve retention.</li>
+          </ul>
+        </div>
+        <div class="exp-period">Jul 2020 – Mar 2022</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-tag">Capabilities</div>
+    <h2 class="section-title">Core Skills</h2>
+
+    <div class="skills-wrapper">
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🛡️</span>
+        <div class="skill-name">Trust & Safety</div>
+        <div class="skill-desc">Scam detection, bot management, impersonation takedowns, and real-time threat response across Discord, Telegram, and X.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🌍</span>
+        <div class="skill-name">Community Building</div>
+        <div class="skill-desc">Grew and managed regional communities from cold-start. Specialised in African market adoption for Web3 products.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <span class="skill-icon">📣</span>
+        <div class="skill-name">Brand Ambassadorship</div>
+        <div class="skill-desc">Ambassador experience across wallets, AI-fintech, DeFi protocols, and CEX platforms. Strong track record with user-facing campaigns.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <span class="skill-icon">✍️</span>
+        <div class="skill-name">UGC & Content Creation</div>
+        <div class="skill-desc">Original content for Web3 brands — X threads, product explainers, DeFi education posts, and campaign material that converts.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🔐</span>
+        <div class="skill-name">Crypto & Wallet Support</div>
+        <div class="skill-desc">Deep hands-on knowledge of MPC wallets, DeFi protocols, CEX workflows, and user-side security hygiene.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-name">AI Tools & Automation</div>
+        <div class="skill-desc">Proficient with AI writing, moderation, and workflow tools. Applies automation to scale community operations without sacrificing quality.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="section-tag">Track Record</div>
+    <h2 class="section-title">Key Highlights</h2>
+
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <span class="project-badge badge-green">Regional Growth</span>
+        <div class="project-title">Built Krystal's African Community</div>
+        <div class="project-desc">Took Krystal Wallet's African presence from early launch to a thriving regional community — handling moderation, education, and support for 2+ years.</div>
+        <div class="project-num">01</div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="project-badge badge-blue">Security Focus</span>
+        <div class="project-title">ZenGo MPC Security Education</div>
+        <div class="project-desc">Educated a large user base on MPC wallet security and transaction safety — reducing support escalations and strengthening community trust.</div>
+        <div class="project-num">02</div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="project-badge badge-red">High-Volume Ops</span>
+        <div class="project-title">Memecoin Launch Moderation</div>
+        <div class="project-desc">Maintained order in 10+ high-volume token launch communities, running real-time defence against scam waves and coordinated bot attacks.</div>
+        <div class="project-num">03</div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="project-badge badge-green">Content & UGC</span>
+        <div class="project-title">InventMoney Ambassador & UGC Creator</div>
+        <div class="project-desc">Driving brand awareness and product education for InventMoney through original social content and authentic community engagement.</div>
+        <div class="project-num">04</div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="project-badge badge-blue">AI-Fintech</span>
+        <div class="project-title">Vly.money Moderation</div>
+        <div class="project-desc">Kept Vly's AI-fintech community clean and engaged — managing guidelines enforcement, user issues, and live security risk identification.</div>
+        <div class="project-num">05</div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="project-badge badge-red">Crypto Content</span>
+        <div class="project-title">DeFi & Web3 Content Creation</div>
+        <div class="project-desc">Active crypto content creator on X (@donsam_samuel) covering DeFi protocols, CEX campaigns, Web3 projects, and blockchain ecosystems.</div>
+        <div class="project-num">06</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="section-tag" style="justify-content:center">Open to Work</div>
+      <h2 class="contact-title">Let's<br><span>Connect</span></h2>
+      <p class="contact-desc">
+        I'm actively looking for Web3 community, trust & safety, and ambassador roles.<br>
+        If you're building something worth protecting — reach out.
+      </p>
+      <a href="mailto:ovokesamuel@gmail.com" class="btn btn-primary" style="margin: 0 auto; display:inline-flex;">
+        ovokesamuel@gmail.com
+      </a>
+      <div class="social-links">
+        <a href="https://x.com/donsam_samuel" class="social-link" target="_blank">X / Twitter</a>
+        <a href="https://t.me/Donsam" class="social-link" target="_blank">Telegram</a>
+        <a href="https://linkedin.com/in/ovoke-samuel" class="social-link" target="_blank">LinkedIn</a>
+        <a href="tel:+2349021734564" class="social-link">+234 902 173 4564</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 Ovoke Samuel Chukwudi</span>
+  <span>Web3 Community & Trust Specialist · Nigeria</span>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
